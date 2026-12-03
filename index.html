@@ -3,21 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DropVault | Digital Game Code Marketplace</title>
-    <link rel="icon" type="image/png" href="assets/logo.png">
+    <title>DropVault | Virtual Game Code Marketplace</title>
+    <!-- Built-in SVG Favicon (Works with zero external files) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121215'/><rect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23ef4444' stroke-width='4'/><path d='M32 16v22m0 0l-9-9m9 9l9-9M20 46h24' stroke='%23f97316' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-brand" onclick="navigate('home-view')">
-            <img src="assets/logo.png" alt="DropVault Logo" class="nav-logo">
-            <span>DropVault</span>
+            <!-- Custom Built-in SVG DropVault Emblem -->
+            <svg class="vault-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="42" height="42" rx="10" fill="#18181b" stroke="url(#vaultGrad)" stroke-width="3"/>
+                <rect x="9" y="9" width="30" height="30" rx="6" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M24 14V28M24 28L18 22M24 28L30 22" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 34H32" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="vaultGrad" x1="3" y1="3" x2="45" y2="45" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#ef4444"/>
+                        <stop offset="1" stop-color="#f97316"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="brand-text">DROP<span>VAULT</span></div>
         </div>
+
         <div class="nav-links">
             <a href="#" onclick="navigate('home-view')">Marketplace</a>
-            <a href="#" class="sell-nav-link" onclick="navigate('sell-view')">+ Sell Code</a>
-            <a href="#" onclick="navigate('support-view')">Contact Admin</a>
+            <a href="#" class="sell-nav-link" onclick="navigate('sell-view')">+ Sell Game Code</a>
+            <a href="#" onclick="navigate('support-view')">Support</a>
             <button id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
         </div>
     </nav>
@@ -26,17 +40,34 @@
         <!-- Home / Marketplace View -->
         <section id="home-view" class="view active">
             <div class="hero">
-                <h1>Buy & Sell Virtual Video Game Codes</h1>
-                <p>Instant Digital Delivery. Peer-to-Peer Marketplace. Powered by Stripe.</p>
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span> PEER-TO-PEER DIGITAL KEY EXCHANGE
+                </div>
+                <h1>Unlock Virtual <span class="gradient-text">Video Game Codes</span> Instantly</h1>
+                <p>Buy and sell unused digital redemption keys across major storefronts. Protected checkout powered by Stripe.</p>
+                
                 <div class="search-bar">
-                    <input type="text" id="search-input" onkeyup="searchListings()" placeholder="Search by game title, platform, or seller...">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="search-input" onkeyup="searchListings()" placeholder="Search game titles, keys, or sellers...">
                     <button class="btn-primary" onclick="navigate('sell-view')">+ Post Code</button>
+                </div>
+
+                <!-- Platform Filter Pills -->
+                <div class="filter-bar" id="filter-bar">
+                    <button class="filter-chip active" onclick="setPlatformFilter('All', this)">All Platforms</button>
+                    <button class="filter-chip" onclick="setPlatformFilter('Steam Key', this)">Steam</button>
+                    <button class="filter-chip" onclick="setPlatformFilter('PlayStation Code', this)">PlayStation</button>
+                    <button class="filter-chip" onclick="setPlatformFilter('Xbox Digital Code', this)">Xbox</button>
+                    <button class="filter-chip" onclick="setPlatformFilter('Nintendo eShop', this)">Nintendo</button>
+                    <button class="filter-chip" onclick="setPlatformFilter('PC / Epic Key', this)">PC / Epic</button>
                 </div>
             </div>
             
             <div class="marketplace-container">
                 <div class="section-header">
-                    <h2>Live Marketplace Listings</h2>
+                    <h2>Live Key Drops</h2>
                     <span id="listing-count" class="count-badge">0 Active</span>
                 </div>
                 <div class="grid" id="listings-grid">
@@ -45,30 +76,33 @@
             </div>
         </section>
 
-        <!-- Sell Item View -->
+        <!-- Sell Game Code View -->
         <section id="sell-view" class="view">
             <div class="auth-container sell-container">
                 <h2>List a Virtual Game Code</h2>
-                <p class="form-subtitle">Post a valid digital game key or voucher code for buyers.</p>
+                <p class="form-subtitle">Publish an unused digital key or voucher code to the marketplace.</p>
                 <form onsubmit="handleCreateListing(event)">
-                    <input type="text" id="sell-title" placeholder="Game Title (e.g., Hollow Knight - Steam Key)" required>
+                    <input type="text" id="sell-title" placeholder="Game Title (e.g., Elden Ring - Digital Key)" required>
                     
                     <select id="sell-platform" required>
-                        <option value="" disabled selected>Select Platform / Storefront</option>
+                        <option value="" disabled selected>Select Storefront Platform</option>
                         <option value="Steam Key">Steam Key</option>
                         <option value="PlayStation Code">PlayStation Code</option>
                         <option value="Xbox Digital Code">Xbox Digital Code</option>
                         <option value="Nintendo eShop">Nintendo eShop</option>
-                        <option value="Epic / PC Key">Epic / PC Key</option>
+                        <option value="PC / Epic Key">PC / Epic Key</option>
                     </select>
 
-                    <input type="number" id="sell-price" placeholder="Price in USD (e.g., 14.99)" step="0.01" min="0.50" required>
-                    <input type="text" id="sell-user" placeholder="Your Seller Username" required>
+                    <div class="form-row">
+                        <input type="number" id="sell-price" placeholder="Price USD ($)" step="0.01" min="0.50" required>
+                        <input type="text" id="sell-user" placeholder="Your Seller Username" required>
+                    </div>
+
                     <input type="url" id="sell-stripe" placeholder="Stripe Payment Link (e.g., https://buy.stripe.com/test_...)">
-                    <input type="url" id="sell-img" placeholder="Cover Image URL (Optional - uses DropVault logo if blank)">
-                    <textarea id="sell-desc" placeholder="Include region lock details (e.g., Global / US) and redemption instructions..." rows="4" required></textarea>
+                    <input type="url" id="sell-img" placeholder="Cover Image URL (Optional - auto-generates platform graphic if blank)">
+                    <textarea id="sell-desc" placeholder="Specify region (e.g., Global / US) and redemption details..." rows="4" required></textarea>
                     
-                    <button type="submit" class="btn-primary w-100">Publish Listing</button>
+                    <button type="submit" class="btn-primary w-100">Publish Code Listing</button>
                     <button type="button" class="btn-secondary w-100" onclick="navigate('home-view')">Cancel</button>
                 </form>
             </div>
@@ -77,14 +111,15 @@
         <!-- Standard User Login/Signup View -->
         <section id="auth-view" class="view">
             <div class="auth-container">
-                <h2>Welcome to DropVault</h2>
-                <form onsubmit="event.preventDefault(); alert('User logged in!'); navigate('home-view');">
+                <h2>Access DropVault</h2>
+                <p class="form-subtitle">Sign in to manage your digital key listings and orders.</p>
+                <form onsubmit="handleUserAuth(event, 'Logged in to DropVault!')">
                     <input type="text" placeholder="Username" required>
                     <input type="password" placeholder="Password" required>
                     <button type="submit" class="btn-primary w-100">Log In</button>
                 </form>
                 <p class="auth-divider">or</p>
-                <button class="btn-secondary w-100" onclick="alert('Account created! You can now list game codes.')">Sign Up</button>
+                <button class="btn-secondary w-100" onclick="showToast('Account registered! You can now list game codes.')">Create Free Account</button>
                 
                 <!-- Secret Admin Button -->
                 <div class="admin-entry-point">
@@ -96,47 +131,52 @@
         <!-- Secret Admin Code View -->
         <section id="admin-code-view" class="view">
             <div class="auth-container border-glow">
-                <h2>Restricted Area</h2>
-                <p>Enter the master security code to proceed.</p>
+                <div class="lock-badge">RESTRICTED ACCESS</div>
+                <h2>Security Clearance</h2>
+                <p class="form-subtitle">Enter the master security code to unlock the admin portal.</p>
                 <form onsubmit="handleAdminCode(event)">
-                    <input type="password" id="secret-code-input" placeholder="Enter Secret Code" required>
-                    <button type="submit" class="btn-danger w-100">Verify</button>
+                    <input type="password" id="secret-code-input" placeholder="••••" maxlength="12" required>
+                    <button type="submit" class="btn-danger w-100">Verify Clearance</button>
                 </form>
                 <button class="btn-text mt-10" onclick="navigate('auth-view')">Cancel</button>
             </div>
         </section>
 
-        <!-- Secret Admin Auth View (Create/Log in) -->
+        <!-- Secret Admin Auth View -->
         <section id="admin-auth-view" class="view">
             <div class="auth-container border-glow">
-                <h2>Admin Portal Access</h2>
+                <div class="lock-badge">CLEARANCE VERIFIED</div>
+                <h2>Admin Portal Login</h2>
                 <form onsubmit="handleAdminLogin(event)">
                     <input type="text" placeholder="Admin Username" required>
                     <input type="password" placeholder="Admin Password" required>
-                    <button type="submit" class="btn-danger w-100">Access Dashboard</button>
+                    <button type="submit" class="btn-danger w-100">Enter Control Center</button>
                 </form>
-                <p class="auth-divider">New Admin?</p>
-                <button class="btn-secondary w-100" onclick="alert('Admin account created!');">Create Admin Account</button>
+                <p class="auth-divider">New Administrator?</p>
+                <button class="btn-secondary w-100" onclick="showToast('Admin credentials registered!')">Create Admin Profile</button>
             </div>
         </section>
 
         <!-- Admin Dashboard View -->
         <section id="admin-dashboard-view" class="view">
             <div class="dashboard-header">
-                <h2>Admin Control Center</h2>
+                <div>
+                    <div class="lock-badge">SYSTEM OVERRIDE</div>
+                    <h2>Admin Control Center</h2>
+                </div>
                 <button class="btn-secondary" onclick="logout()">Log Out</button>
             </div>
             
             <div class="dashboard-grid">
                 <!-- Orders Panel -->
                 <div class="panel">
-                    <h3>Incoming Orders</h3>
+                    <h3>Incoming Code Orders</h3>
                     <ul id="admin-orders-list" class="data-list"></ul>
                 </div>
 
                 <!-- Messages Panel -->
                 <div class="panel">
-                    <h3>User Support Messages</h3>
+                    <h3>User Support Tickets</h3>
                     <ul id="admin-messages-list" class="data-list"></ul>
                 </div>
 
@@ -148,10 +188,10 @@
 
                 <!-- Settings Panel -->
                 <div class="panel">
-                    <h3>Security Settings</h3>
+                    <h3>Master Code Settings</h3>
                     <form onsubmit="changeAdminCode(event)">
-                        <input type="password" id="new-admin-code" placeholder="New Secret Code" required>
-                        <button type="submit" class="btn-danger w-100">Change Code</button>
+                        <input type="password" id="new-admin-code" placeholder="Enter New Master Code" required>
+                        <button type="submit" class="btn-danger w-100">Update Security Code</button>
                     </form>
                 </div>
             </div>
@@ -161,15 +201,18 @@
         <section id="support-view" class="view">
             <div class="auth-container">
                 <h2>Contact Support</h2>
-                <p>Have an issue with a game code or order? Send a private message to our admins.</p>
+                <p class="form-subtitle">Need help with a game key or Stripe checkout? Message our admins directly.</p>
                 <form onsubmit="sendMessage(event)">
                     <input type="text" id="msg-user" placeholder="Your Username" required>
-                    <textarea id="msg-text" placeholder="Describe your issue..." rows="5" required></textarea>
-                    <button type="submit" class="btn-primary w-100">Send Message</button>
+                    <textarea id="msg-text" placeholder="Describe your issue or order ID..." rows="5" required></textarea>
+                    <button type="submit" class="btn-primary w-100">Submit Ticket</button>
                 </form>
             </div>
         </section>
     </main>
+
+    <!-- Sleek Toast Notification -->
+    <div id="toast" class="toast"></div>
 
     <script src="script.js"></script>
 </body>
