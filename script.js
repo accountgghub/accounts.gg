@@ -1,7 +1,7 @@
-// --- 1. Database Initialization (Using Browser LocalStorage) ---
+// --- 1. Database Initialization (Starts 100% Empty - No Fake Listings) ---
 function initDB() {
     if (!localStorage.getItem('adminCode')) {
-        localStorage.setItem('adminCode', '0000'); // Default secret code
+        localStorage.setItem('adminCode', '0000');
     }
     if (!localStorage.getItem('messages')) {
         localStorage.setItem('messages', JSON.stringify([]));
@@ -50,9 +50,9 @@ function renderListings(filterText = '') {
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="empty-state">
-                <h3>No listings available yet</h3>
-                <p>Be the first seller on DropVault to post a shared game or gaming asset.</p>
-                <button class="btn-primary" onclick="navigate('sell-view')">+ Create First Listing</button>
+                <h3>No game codes listed yet</h3>
+                <p>Be the first seller on DropVault to post a digital video game code.</p>
+                <button class="btn-primary" onclick="navigate('sell-view')">+ List First Game Code</button>
             </div>
         `;
         return;
@@ -60,19 +60,23 @@ function renderListings(filterText = '') {
 
     filtered.slice().reverse().forEach(item => {
         const imageSrc = item.img ? item.img : 'assets/logo.png';
+        const stripeBadge = item.stripeLink 
+            ? `<span class="verified-tag">✓ Stripe Ready</span>` 
+            : `<span class="verified-tag">Order Hold</span>`;
+
         grid.innerHTML += `
             <div class="card">
                 <img src="${imageSrc}" alt="${item.title}" onerror="this.src='assets/logo.png'">
                 <div class="card-content">
                     <div class="tag-row">
                         <span class="platform-tag">${item.platform}</span>
-                        <span class="verified-tag">✓ Community Seller</span>
+                        ${stripeBadge}
                     </div>
                     <div class="card-title">${item.title}</div>
                     <div class="card-desc">${item.desc}</div>
                     <div class="card-price">$${parseFloat(item.price).toFixed(2)}</div>
                     <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 4px;">Seller: ${item.seller}</div>
-                    <button class="btn-primary w-100 mt-10" onclick="purchaseListing('${item.id}')">Purchase</button>
+                    <button class="btn-primary w-100 mt-10" onclick="purchaseListing('${item.id}')">Buy with Stripe</button>
                 </div>
             </div>
         `;
@@ -83,11 +87,12 @@ function handleCreateListing(e) {
     e.preventDefault();
     
     const newListing = {
-        id: 'LST-' + Date.now().toString().slice(-5),
+        id: 'CODE-' + Date.now().toString().slice(-5),
         title: document.getElementById('sell-title').value.trim(),
         platform: document.getElementById('sell-platform').value,
         price: parseFloat(document.getElementById('sell-price').value).toFixed(2),
         seller: document.getElementById('sell-user').value.trim(),
+        stripeLink: document.getElementById('sell-stripe').value.trim(),
         img: document.getElementById('sell-img').value.trim(),
         desc: document.getElementById('sell-desc').value.trim()
     };
@@ -101,10 +106,11 @@ function handleCreateListing(e) {
     document.getElementById('sell-platform').value = "";
     document.getElementById('sell-price').value = "";
     document.getElementById('sell-user').value = "";
+    document.getElementById('sell-stripe').value = "";
     document.getElementById('sell-img').value = "";
     document.getElementById('sell-desc').value = "";
 
-    alert("Your listing is now live on the DropVault marketplace!");
+    alert("Your game code listing is now live on DropVault!");
     navigate('home-view');
 }
 
@@ -113,25 +119,31 @@ function searchListings() {
     renderListings(query);
 }
 
-// Creates a pending order for the Admin Dashboard while Stripe is on hold
+// Logs order in Admin Dashboard and launches Stripe Payment Link
 function purchaseListing(listingId) {
     const listings = JSON.parse(localStorage.getItem('listings')) || [];
     const item = listings.find(l => l.id === listingId);
     if (!item) return;
 
+    const hasStripe = item.stripeLink && item.stripeLink.startsWith('https://');
     const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    
     orders.push({
         id: '#ORD-' + Date.now().toString().slice(-4),
         item: `${item.title} ($${item.price})`,
         seller: item.seller,
-        status: 'Payment on Hold (Awaiting Stripe)'
+        status: hasStripe ? 'Redirected to Stripe Checkout' : 'Pending Stripe Link'
     });
     localStorage.setItem('orders', JSON.stringify(orders));
 
-    alert(`Order reserved for "${item.title}" ($${item.price})!\n\nStripe checkout is currently on hold, so your order has been logged for admin review.`);
+    if (hasStripe) {
+        window.open(item.stripeLink, '_blank');
+    } else {
+        alert(`Order logged for "${item.title}" ($${item.price}).\n\nNo Stripe Payment Link was attached to this listing yet—add a https://buy.stripe.com/... link when creating a listing to launch Stripe Checkout.`);
+    }
 }
 
-// Initial render when page opens
+// Initial render
 renderListings();
 
 // --- 4. Admin Security Flow ---
@@ -184,7 +196,6 @@ function sendMessage(e) {
 
 // --- 6. Admin Dashboard Loading & Moderation ---
 function loadDashboardData() {
-    // Load Incoming Orders
     const orders = JSON.parse(localStorage.getItem('orders')) || [];
     const orderList = document.getElementById('admin-orders-list');
     orderList.innerHTML = "";
@@ -201,7 +212,6 @@ function loadDashboardData() {
         });
     }
 
-    // Load User Support Messages
     const messages = JSON.parse(localStorage.getItem('messages')) || [];
     const msgList = document.getElementById('admin-messages-list');
     msgList.innerHTML = "";
@@ -218,7 +228,6 @@ function loadDashboardData() {
         });
     }
 
-    // Load Live Listings for Admin Moderation
     const listings = JSON.parse(localStorage.getItem('listings')) || [];
     const adminListingsList = document.getElementById('admin-listings-list');
     adminListingsList.innerHTML = "";
