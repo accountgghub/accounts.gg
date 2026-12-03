@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>accountsgg | Virtual Game Code Marketplace</title>
-    <!-- Built-in SVG Favicon for accountsgg -->
+    <!-- Built-in SVG Favicon for accountsgg (No external files needed) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121215'/><rect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23ef4444' stroke-width='4'/><text x='32' y='41' text-anchor='middle' fill='%23f97316' font-family='sans-serif' font-weight='900' font-size='26'>GG</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +12,6 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-brand" onclick="navigate('home-view')">
-            <!-- Custom Built-in SVG Emblem -->
             <svg class="vault-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="3" y="3" width="42" height="42" rx="10" fill="#18181b" stroke="url(#ggGrad)" stroke-width="3"/>
                 <rect x="9" y="9" width="30" height="30" rx="6" stroke="#3f3f46" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -31,11 +30,11 @@
         </div>
 
         <div class="nav-links">
-            <a href="#" class="nav-item-pop" onclick="navigate('home-view')">Marketplace</a>
-            <a href="#" class="sell-nav-link nav-item-pop" onclick="navigate('sell-view')">+ Sell Game Code</a>
-            <a href="#" class="arcade-nav-link nav-item-pop" onclick="navigate('game-view')">🎮 Play Minigame</a>
-            <a href="#" class="nav-item-pop" onclick="navigate('support-view')">Support</a>
-            <button id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
+            <a href="#" onclick="event.preventDefault(); navigate('home-view')">Marketplace</a>
+            <a href="#" class="sell-nav-link" onclick="event.preventDefault(); navigate('sell-view')">+ Sell Game Code</a>
+            <a href="#" class="arcade-nav-link" onclick="event.preventDefault(); navigate('game-view')">🎮 Play Minigame</a>
+            <a href="#" onclick="event.preventDefault(); navigate('support-view')">Support</a>
+            <button type="button" id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
         </div>
     </nav>
 
@@ -58,25 +57,24 @@
                         <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
                     </svg>
                     <input type="text" id="search-input" onkeyup="searchListings()" placeholder="Search game titles, keys, or sellers...">
-                    <button class="btn-primary" onclick="navigate('sell-view')">+ Post Code</button>
+                    <button type="button" class="btn-primary" onclick="navigate('sell-view')">+ Post Code</button>
                 </div>
 
                 <!-- Bored / Minigame Launch Button on Main Screen -->
                 <div class="hero-arcade-cta">
-                    <button class="btn-arcade" onclick="navigate('game-view')">
-                        <span class="interactive-spin">🚀</span>
-                        <span class="interactive-enlarge">Bored? Play Nova Drift: Overdrive</span>
+                    <button type="button" class="btn-arcade" onclick="navigate('game-view')">
+                        <span>🎮 Bored? Play Nova Drift: Overdrive</span>
                     </button>
                 </div>
 
                 <!-- Platform Filter Pills -->
                 <div class="filter-bar" id="filter-bar">
-                    <button class="filter-chip active" onclick="setPlatformFilter('All', this)">All Platforms</button>
-                    <button class="filter-chip" onclick="setPlatformFilter('Steam Key', this)">Steam</button>
-                    <button class="filter-chip" onclick="setPlatformFilter('PlayStation Code', this)">PlayStation</button>
-                    <button class="filter-chip" onclick="setPlatformFilter('Xbox Digital Code', this)">Xbox</button>
-                    <button class="filter-chip" onclick="setPlatformFilter('Nintendo eShop', this)">Nintendo</button>
-                    <button class="filter-chip" onclick="setPlatformFilter('PC / Epic Key', this)">PC / Epic</button>
+                    <button type="button" class="filter-chip active" onclick="setPlatformFilter('All', this)">All Platforms</button>
+                    <button type="button" class="filter-chip" onclick="setPlatformFilter('Steam Key', this)">Steam</button>
+                    <button type="button" class="filter-chip" onclick="setPlatformFilter('PlayStation Code', this)">PlayStation</button>
+                    <button type="button" class="filter-chip" onclick="setPlatformFilter('Xbox Digital Code', this)">Xbox</button>
+                    <button type="button" class="filter-chip" onclick="setPlatformFilter('Nintendo eShop', this)">Nintendo</button>
+                    <button type="button" class="filter-chip" onclick="setPlatformFilter('PC / Epic Key', this)">PC / Epic</button>
                 </div>
             </div>
             
@@ -93,19 +91,21 @@
 
         <!-- Embedded Arcade Minigame View -->
         <section id="game-view" class="view">
-            <div class="game-theater">
-                <div class="game-topbar">
-                    <div class="game-topbar-title">
-                        <span class="interactive-spin">🚀</span>
-                        <strong class="interactive-enlarge">NOVA DRIFT: OVERDRIVE</strong>
-                        <span class="game-sub">accountsgg Arcade Lounge</span>
+            <div class="arcade-wrapper">
+                <div class="arcade-topbar">
+                    <div class="arcade-title">
+                        <span class="pulse-dot"></span>
+                        <strong>NOVA DRIFT: OVERDRIVE</strong>
+                        <span class="arcade-hint">WASD / Arrows / Mouse to fly • Space / Shift to Dash</span>
                     </div>
-                    <div class="game-topbar-actions">
-                        <a href="nova_drift_overdrive.html" target="_blank" class="btn-secondary btn-compact">Open Full Tab ↗</a>
-                        <button class="btn-primary btn-compact" onclick="navigate('home-view')">← Back to Marketplace</button>
+                    <div class="arcade-actions">
+                        <a href="nova_drift_overdrive.html" target="_blank" class="btn-secondary btn-compact">Open Fullscreen ↗</a>
+                        <button type="button" class="btn-primary btn-compact" onclick="navigate('home-view')">← Back to Marketplace</button>
                     </div>
                 </div>
-                <iframe id="minigame-frame" title="Nova Drift Overdrive Minigame" allow="autoplay"></iframe>
+                <div class="arcade-frame-box">
+                    <iframe id="arcade-frame" title="Nova Drift Overdrive Minigame" allowfullscreen></iframe>
+                </div>
             </div>
         </section>
 
@@ -152,11 +152,11 @@
                     <button type="submit" class="btn-primary w-100">Log In</button>
                 </form>
                 <p class="auth-divider">or</p>
-                <button class="btn-secondary w-100" onclick="showToast('Profile registered! You can now list game codes.')">Create Free Profile</button>
+                <button type="button" class="btn-secondary w-100" onclick="showToast('Profile registered! You can now list game codes.')">Create Free Profile</button>
                 
                 <!-- Secret Admin Button -->
                 <div class="admin-entry-point">
-                    <button class="btn-text" onclick="navigate('admin-code-view')">Log in as admin</button>
+                    <button type="button" class="btn-text" onclick="navigate('admin-code-view')">Log in as admin</button>
                 </div>
             </div>
         </section>
@@ -171,7 +171,7 @@
                     <input type="password" id="secret-code-input" placeholder="••••" maxlength="12" required>
                     <button type="submit" class="btn-danger w-100">Verify Clearance</button>
                 </form>
-                <button class="btn-text mt-10" onclick="navigate('auth-view')">Cancel</button>
+                <button type="button" class="btn-text mt-10" onclick="navigate('auth-view')">Cancel</button>
             </div>
         </section>
 
@@ -186,7 +186,7 @@
                     <button type="submit" class="btn-danger w-100">Enter Control Center</button>
                 </form>
                 <p class="auth-divider">New Administrator?</p>
-                <button class="btn-secondary w-100" onclick="showToast('Admin credentials registered!')">Create Admin Profile</button>
+                <button type="button" class="btn-secondary w-100" onclick="showToast('Admin credentials registered!')">Create Admin Profile</button>
             </div>
         </section>
 
@@ -197,7 +197,7 @@
                     <div class="lock-badge interactive-enlarge">SYSTEM OVERRIDE</div>
                     <h2><span class="interactive-enlarge">accountsgg Control Center</span></h2>
                 </div>
-                <button class="btn-secondary" onclick="logout()">Log Out</button>
+                <button type="button" class="btn-secondary" onclick="logout()">Log Out</button>
             </div>
             
             <div class="dashboard-grid">
