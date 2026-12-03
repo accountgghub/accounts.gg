@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>accountsgg | Virtual Game Code Marketplace</title>
-    <!-- Built-in SVG Favicon for accountsgg (No external files needed) -->
+    <!-- Built-in SVG Favicon for accountsgg -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121215'/><rect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23ef4444' stroke-width='4'/><text x='32' y='41' text-anchor='middle' fill='%23f97316' font-family='sans-serif' font-weight='900' font-size='26'>GG</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -33,6 +33,7 @@
         <div class="nav-links">
             <a href="#" class="nav-item-pop" onclick="navigate('home-view')">Marketplace</a>
             <a href="#" class="sell-nav-link nav-item-pop" onclick="navigate('sell-view')">+ Sell Game Code</a>
+            <a href="#" class="arcade-nav-link nav-item-pop" onclick="navigate('game-view')">🎮 Play Minigame</a>
             <a href="#" class="nav-item-pop" onclick="navigate('support-view')">Support</a>
             <button id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
         </div>
@@ -60,6 +61,14 @@
                     <button class="btn-primary" onclick="navigate('sell-view')">+ Post Code</button>
                 </div>
 
+                <!-- Bored / Minigame Launch Button on Main Screen -->
+                <div class="hero-arcade-cta">
+                    <button class="btn-arcade" onclick="navigate('game-view')">
+                        <span class="interactive-spin">🚀</span>
+                        <span class="interactive-enlarge">Bored? Play Nova Drift: Overdrive</span>
+                    </button>
+                </div>
+
                 <!-- Platform Filter Pills -->
                 <div class="filter-bar" id="filter-bar">
                     <button class="filter-chip active" onclick="setPlatformFilter('All', this)">All Platforms</button>
@@ -79,6 +88,24 @@
                 <div class="grid" id="listings-grid">
                     <!-- Real user listings injected by JS -->
                 </div>
+            </div>
+        </section>
+
+        <!-- Embedded Arcade Minigame View -->
+        <section id="game-view" class="view">
+            <div class="game-theater">
+                <div class="game-topbar">
+                    <div class="game-topbar-title">
+                        <span class="interactive-spin">🚀</span>
+                        <strong class="interactive-enlarge">NOVA DRIFT: OVERDRIVE</strong>
+                        <span class="game-sub">accountsgg Arcade Lounge</span>
+                    </div>
+                    <div class="game-topbar-actions">
+                        <a href="nova_drift_overdrive.html" target="_blank" class="btn-secondary btn-compact">Open Full Tab ↗</a>
+                        <button class="btn-primary btn-compact" onclick="navigate('home-view')">← Back to Marketplace</button>
+                    </div>
+                </div>
+                <iframe id="minigame-frame" title="Nova Drift Overdrive Minigame" allow="autoplay"></iframe>
             </div>
         </section>
 
