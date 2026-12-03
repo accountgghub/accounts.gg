@@ -1,13 +1,13 @@
-/* Core Variables & Reset (DropVault Tactical Red, Grey & Orange Theme) */
+/* Core Variables & Reset (accountsgg Tactical Red, Grey & Orange Theme) */
 :root {
     --bg-deep: #0b0b0e;       /* Deep Obsidian Grey */
     --bg-main: #121216;       /* Dark Charcoal Grey */
     --bg-panel: #1b1b20;      /* Elevated Slate Panel */
     --bg-input: #101014;
     --primary: #f97316;       /* Neon Orange */
-    --primary-glow: rgba(249, 115, 22, 0.35);
+    --primary-glow: rgba(249, 115, 22, 0.4);
     --danger: #ef4444;        /* Crimson Red */
-    --danger-glow: rgba(239, 68, 68, 0.35);
+    --danger-glow: rgba(239, 68, 68, 0.4);
     --text-main: #f4f4f5;
     --text-muted: #9ca3af;
     --border: #2e2e36;
@@ -17,7 +17,6 @@
 
 body {
     background-color: var(--bg-deep);
-    /* Subtle tactical grid pattern */
     background-image: 
         linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
@@ -25,6 +24,35 @@ body {
     color: var(--text-main);
     line-height: 1.6;
     min-height: 100vh;
+}
+
+/* --- Interactive Hover Text Effects --- */
+.interactive-enlarge {
+    display: inline-block;
+    cursor: pointer;
+    transform-origin: center center;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.28s ease, color 0.25s ease;
+}
+
+.interactive-enlarge:hover {
+    transform: scale(1.14);
+    text-shadow: 0 0 18px var(--primary-glow);
+}
+
+.interactive-spin {
+    display: inline-block;
+    cursor: pointer;
+    transform-origin: center center;
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.3s ease;
+}
+
+.interactive-spin:hover {
+    transform: rotate(360deg) scale(1.15);
+    text-shadow: 0 0 20px var(--danger-glow);
+}
+
+.highlight-word {
+    color: var(--primary);
 }
 
 /* SPA View Transitions */
@@ -35,7 +63,7 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Glassmorphic Navbar & Built-in SVG Logo */
+/* Glassmorphic Navbar & Interactive accountsgg Logo */
 .navbar {
     position: sticky;
     top: 0;
@@ -63,24 +91,43 @@ body {
     width: 38px;
     height: 38px;
     filter: drop-shadow(0 0 8px var(--primary-glow));
-    transition: transform 0.25s ease;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nav-brand:hover .vault-emblem {
-    transform: rotate(-6deg) scale(1.05);
+    transform: rotate(-12deg) scale(1.1);
 }
 
 .brand-text {
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #e4e4e7;
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
 }
 
-.brand-text span {
+.brand-main {
+    display: inline-block;
+    color: #e4e4e7;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-brand:hover .brand-main {
+    transform: scale(1.06);
+}
+
+.brand-gg {
+    display: inline-block;
     background: linear-gradient(135deg, var(--primary), var(--danger));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    margin-left: 1px;
+    transform-origin: center center;
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-brand:hover .brand-gg {
+    transform: rotate(360deg) scale(1.22);
 }
 
 .nav-links {
@@ -91,14 +138,19 @@ body {
 }
 
 .nav-links a {
+    display: inline-block;
     color: var(--text-muted);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
-    transition: color 0.2s;
+    transition: color 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.nav-links a:hover { color: var(--text-main); }
+.nav-links a:hover {
+    color: var(--text-main);
+    transform: scale(1.1);
+}
+
 .sell-nav-link { color: var(--primary) !important; }
 .sell-nav-link:hover { color: #fb923c !important; }
 
@@ -120,7 +172,7 @@ button {
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.03);
     box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
 }
 
@@ -205,7 +257,7 @@ button {
 
 .hero p {
     color: var(--text-muted);
-    max-width: 600px;
+    max-width: 620px;
     margin: 0 auto 2rem;
     font-size: 1.05rem;
 }
@@ -270,6 +322,7 @@ button {
 .filter-chip:hover {
     color: var(--text-main);
     border-color: #52525b;
+    transform: scale(1.07);
 }
 
 .filter-chip.active {
