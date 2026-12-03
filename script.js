@@ -6,7 +6,6 @@ function initDB() {
     if (!localStorage.getItem('messages')) {
         localStorage.setItem('messages', JSON.stringify([]));
     }
-    // Mock incoming orders
     if (!localStorage.getItem('orders')) {
         const mockOrders = [
             { id: '#ORD-001', item: 'Steam Family Share - Elden Ring', buyer: 'GamerX', status: 'Payment on Hold' },
@@ -19,20 +18,17 @@ initDB();
 
 // --- 2. Navigation System ---
 function navigate(viewId) {
-    // Hide all views
     document.querySelectorAll('.view').forEach(view => {
         view.classList.remove('active');
     });
-    // Show target view
     document.getElementById(viewId).classList.add('active');
     
-    // If going to dashboard, refresh the data
     if (viewId === 'admin-dashboard-view') {
         loadDashboardData();
     }
 }
 
-// --- 3. Marketplace Rendering (Mock Data) ---
+// --- 3. Marketplace Rendering ---
 const listings = [
     { title: "Steam Family Share - Survival Bundle", price: "$15.00", seller: "ProSeller99", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80" },
     { title: "Indie Games Shared Library Access", price: "$8.50", seller: "IndieDev", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=300&q=80" },
@@ -62,8 +58,8 @@ function handleAdminCode(e) {
     const realCode = localStorage.getItem('adminCode');
 
     if (inputCode === realCode) {
-        document.getElementById('secret-code-input').value = ""; // Clear input
-        navigate('admin-auth-view'); // Proceed to secret interface
+        document.getElementById('secret-code-input').value = "";
+        navigate('admin-auth-view');
     } else {
         alert("INCORRECT SECURITY CODE.");
     }
@@ -71,7 +67,6 @@ function handleAdminCode(e) {
 
 function handleAdminLogin(e) {
     e.preventDefault();
-    // In a real app, this would verify admin credentials. We will just log them in.
     navigate('admin-dashboard-view');
 }
 
@@ -106,7 +101,6 @@ function sendMessage(e) {
 
 // --- 6. Admin Dashboard Loading ---
 function loadDashboardData() {
-    // Load Orders
     const orders = JSON.parse(localStorage.getItem('orders'));
     const orderList = document.getElementById('admin-orders-list');
     orderList.innerHTML = "";
@@ -119,7 +113,6 @@ function loadDashboardData() {
         `;
     });
 
-    // Load Messages
     const messages = JSON.parse(localStorage.getItem('messages'));
     const msgList = document.getElementById('admin-messages-list');
     msgList.innerHTML = "";
