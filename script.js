@@ -118,8 +118,8 @@ function renderListings() {
                     <rect x="6" y="6" width="36" height="36" rx="8" stroke="#f97316" stroke-width="2.5" stroke-dasharray="4 4"/>
                     <path d="M24 16V32M16 24H32" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
-                <h3>No game codes listed here yet</h3>
-                <p>Post the first virtual video game key on DropVault to test live listings and Stripe Checkout.</p>
+                <h3><span class="interactive-enlarge">No game codes listed here yet</span></h3>
+                <p>Post the first virtual video game key on accountsgg to test live listings and Stripe Checkout.</p>
                 <button class="btn-primary" onclick="navigate('sell-view')">+ List First Game Code</button>
             </div>
         `;
@@ -128,8 +128,8 @@ function renderListings() {
 
     filtered.slice().reverse().forEach(item => {
         const stripeBadge = item.stripeLink 
-            ? `<span class="verified-tag">✓ Stripe Checkout</span>` 
-            : `<span class="verified-tag">Order Reserve</span>`;
+            ? `<span class="verified-tag interactive-enlarge">✓ Stripe Checkout</span>` 
+            : `<span class="verified-tag interactive-enlarge">Order Reserve</span>`;
 
         const mediaBlock = item.img
             ? `<img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" onerror="this.parentElement.innerHTML = getPlatformGraphicSVG('${escapeHTML(item.platform)}')">`
@@ -140,13 +140,13 @@ function renderListings() {
                 <div class="card-media">${mediaBlock}</div>
                 <div class="card-content">
                     <div class="tag-row">
-                        <span class="platform-tag">${escapeHTML(item.platform)}</span>
+                        <span class="platform-tag interactive-enlarge">${escapeHTML(item.platform)}</span>
                         ${stripeBadge}
                     </div>
-                    <div class="card-title">${escapeHTML(item.title)}</div>
+                    <div class="card-title"><span class="interactive-enlarge">${escapeHTML(item.title)}</span></div>
                     <div class="card-desc">${escapeHTML(item.desc)}</div>
                     <div class="card-footer-meta">
-                        <div class="card-price">$${parseFloat(item.price).toFixed(2)}</div>
+                        <div class="card-price interactive-enlarge">$${parseFloat(item.price).toFixed(2)}</div>
                         <div class="card-seller">Seller: ${escapeHTML(item.seller)}</div>
                     </div>
                     <button class="btn-primary w-100 mt-10" onclick="purchaseListing('${item.id}')">Buy Game Code</button>
@@ -175,7 +175,7 @@ function handleCreateListing(e) {
     localStorage.setItem('listings', JSON.stringify(listings));
 
     e.target.reset();
-    showToast("Game code listing published to DropVault!");
+    showToast("Game code listing published to accountsgg!");
     navigate('home-view');
 }
 
@@ -243,7 +243,7 @@ function changeAdminCode(e) {
 }
 
 function logout() {
-    showToast("Logged out of Admin Control Center.");
+    showToast("Logged out of accountsgg Control Center.");
     navigate('home-view');
 }
 
