@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DropVault | Gaming P2P Marketplace</title>
+    <title>DropVault | Digital Game Code Marketplace</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,7 +16,7 @@
         </div>
         <div class="nav-links">
             <a href="#" onclick="navigate('home-view')">Marketplace</a>
-            <a href="#" class="sell-nav-link" onclick="navigate('sell-view')">+ Sell Item</a>
+            <a href="#" class="sell-nav-link" onclick="navigate('sell-view')">+ Sell Code</a>
             <a href="#" onclick="navigate('support-view')">Contact Admin</a>
             <button id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
         </div>
@@ -26,11 +26,11 @@
         <!-- Home / Marketplace View -->
         <section id="home-view" class="view active">
             <div class="hero">
-                <h1>Buy & Sell Shared Gaming Assets Safely</h1>
-                <p>100% Peer-to-Peer. Verified Listings. Built for Official Game Sharing.</p>
+                <h1>Buy & Sell Virtual Video Game Codes</h1>
+                <p>Instant Digital Delivery. Peer-to-Peer Marketplace. Powered by Stripe.</p>
                 <div class="search-bar">
                     <input type="text" id="search-input" onkeyup="searchListings()" placeholder="Search by game title, platform, or seller...">
-                    <button class="btn-primary" onclick="navigate('sell-view')">+ Post Listing</button>
+                    <button class="btn-primary" onclick="navigate('sell-view')">+ Post Code</button>
                 </div>
             </div>
             
@@ -48,24 +48,25 @@
         <!-- Sell Item View -->
         <section id="sell-view" class="view">
             <div class="auth-container sell-container">
-                <h2>Create a Listing</h2>
-                <p class="form-subtitle">List an approved shared library slot or digital gaming asset.</p>
+                <h2>List a Virtual Game Code</h2>
+                <p class="form-subtitle">Post a valid digital game key or voucher code for buyers.</p>
                 <form onsubmit="handleCreateListing(event)">
-                    <input type="text" id="sell-title" placeholder="Listing Title (e.g., Steam Family Share - Co-op Pack)" required>
+                    <input type="text" id="sell-title" placeholder="Game Title (e.g., Hollow Knight - Steam Key)" required>
                     
                     <select id="sell-platform" required>
-                        <option value="" disabled selected>Select Gaming Platform</option>
-                        <option value="Steam Family Share">Steam Family Share</option>
-                        <option value="PlayStation">PlayStation</option>
-                        <option value="Xbox">Xbox</option>
-                        <option value="Nintendo Switch">Nintendo Switch</option>
-                        <option value="PC / Other">PC / Other</option>
+                        <option value="" disabled selected>Select Platform / Storefront</option>
+                        <option value="Steam Key">Steam Key</option>
+                        <option value="PlayStation Code">PlayStation Code</option>
+                        <option value="Xbox Digital Code">Xbox Digital Code</option>
+                        <option value="Nintendo eShop">Nintendo eShop</option>
+                        <option value="Epic / PC Key">Epic / PC Key</option>
                     </select>
 
-                    <input type="number" id="sell-price" placeholder="Price in USD (e.g., 12.50)" step="0.01" min="0.50" required>
+                    <input type="number" id="sell-price" placeholder="Price in USD (e.g., 14.99)" step="0.01" min="0.50" required>
                     <input type="text" id="sell-user" placeholder="Your Seller Username" required>
-                    <input type="url" id="sell-img" placeholder="Cover Image URL (Optional - uses DropVault banner if blank)">
-                    <textarea id="sell-desc" placeholder="Describe what is included and any sharing rules..." rows="4" required></textarea>
+                    <input type="url" id="sell-stripe" placeholder="Stripe Payment Link (e.g., https://buy.stripe.com/test_...)">
+                    <input type="url" id="sell-img" placeholder="Cover Image URL (Optional - uses DropVault logo if blank)">
+                    <textarea id="sell-desc" placeholder="Include region lock details (e.g., Global / US) and redemption instructions..." rows="4" required></textarea>
                     
                     <button type="submit" class="btn-primary w-100">Publish Listing</button>
                     <button type="button" class="btn-secondary w-100" onclick="navigate('home-view')">Cancel</button>
@@ -83,7 +84,7 @@
                     <button type="submit" class="btn-primary w-100">Log In</button>
                 </form>
                 <p class="auth-divider">or</p>
-                <button class="btn-secondary w-100" onclick="alert('Account created! You can now post listings.')">Sign Up</button>
+                <button class="btn-secondary w-100" onclick="alert('Account created! You can now list game codes.')">Sign Up</button>
                 
                 <!-- Secret Admin Button -->
                 <div class="admin-entry-point">
@@ -129,7 +130,7 @@
             <div class="dashboard-grid">
                 <!-- Orders Panel -->
                 <div class="panel">
-                    <h3>Incoming Orders (Stripe Hold)</h3>
+                    <h3>Incoming Orders</h3>
                     <ul id="admin-orders-list" class="data-list"></ul>
                 </div>
 
@@ -160,7 +161,7 @@
         <section id="support-view" class="view">
             <div class="auth-container">
                 <h2>Contact Support</h2>
-                <p>Have an issue with an order? Send a private message to our admins.</p>
+                <p>Have an issue with a game code or order? Send a private message to our admins.</p>
                 <form onsubmit="sendMessage(event)">
                     <input type="text" id="msg-user" placeholder="Your Username" required>
                     <textarea id="msg-text" placeholder="Describe your issue..." rows="5" required></textarea>
