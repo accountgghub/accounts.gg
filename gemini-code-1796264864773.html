@@ -3,13 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusShare | Gaming P2P Marketplace</title>
+    <title>DropVault | Gaming P2P Marketplace</title>
+    <!-- Uses your single logo.png as the browser tab icon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navigation Bar -->
     <nav class="navbar">
-        <div class="nav-brand" onclick="navigate('home-view')">🎮 NexusShare</div>
+        <div class="nav-brand" onclick="navigate('home-view')">
+            <img src="assets/logo.png" alt="DropVault Logo" class="nav-logo">
+            <span>DropVault</span>
+        </div>
         <div class="nav-links">
             <a href="#" onclick="navigate('home-view')">Marketplace</a>
             <a href="#" onclick="navigate('support-view')">Contact Admin</a>
@@ -40,7 +45,7 @@
         <!-- Standard User Login/Signup View -->
         <section id="auth-view" class="view">
             <div class="auth-container">
-                <h2>Welcome Back</h2>
+                <h2>Welcome to DropVault</h2>
                 <form onsubmit="event.preventDefault(); alert('User logged in!'); navigate('home-view');">
                     <input type="text" placeholder="Username" required>
                     <input type="password" placeholder="Password" required>
@@ -126,7 +131,6 @@
                 </form>
             </div>
         </section>
-
     </main>
     <script src="script.js"></script>
 </body>
