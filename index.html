@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DropVault | Gaming P2P Marketplace</title>
     <link rel="icon" type="image/png" href="assets/logo.png">
-    <!-- This already links your CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +16,7 @@
         </div>
         <div class="nav-links">
             <a href="#" onclick="navigate('home-view')">Marketplace</a>
+            <a href="#" class="sell-nav-link" onclick="navigate('sell-view')">+ Sell Item</a>
             <a href="#" onclick="navigate('support-view')">Contact Admin</a>
             <button id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
         </div>
@@ -27,18 +27,49 @@
         <section id="home-view" class="view active">
             <div class="hero">
                 <h1>Buy & Sell Shared Gaming Assets Safely</h1>
-                <p>100% Secure. Verified Sellers. Escrow Protection.</p>
+                <p>100% Peer-to-Peer. Verified Listings. Built for Official Game Sharing.</p>
                 <div class="search-bar">
-                    <input type="text" placeholder="Search for Steam shares, items, etc...">
-                    <button class="btn-primary">Search</button>
+                    <input type="text" id="search-input" onkeyup="searchListings()" placeholder="Search by game title, platform, or seller...">
+                    <button class="btn-primary" onclick="navigate('sell-view')">+ Post Listing</button>
                 </div>
             </div>
             
             <div class="marketplace-container">
-                <h2>Trending Listings</h2>
-                <div class="grid" id="listings-grid">
-                    <!-- Listings injected by JS -->
+                <div class="section-header">
+                    <h2>Live Marketplace Listings</h2>
+                    <span id="listing-count" class="count-badge">0 Active</span>
                 </div>
+                <div class="grid" id="listings-grid">
+                    <!-- Real user listings injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Item View -->
+        <section id="sell-view" class="view">
+            <div class="auth-container sell-container">
+                <h2>Create a Listing</h2>
+                <p class="form-subtitle">List an approved shared library slot or digital gaming asset.</p>
+                <form onsubmit="handleCreateListing(event)">
+                    <input type="text" id="sell-title" placeholder="Listing Title (e.g., Steam Family Share - Co-op Pack)" required>
+                    
+                    <select id="sell-platform" required>
+                        <option value="" disabled selected>Select Gaming Platform</option>
+                        <option value="Steam Family Share">Steam Family Share</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                        <option value="Nintendo Switch">Nintendo Switch</option>
+                        <option value="PC / Other">PC / Other</option>
+                    </select>
+
+                    <input type="number" id="sell-price" placeholder="Price in USD (e.g., 12.50)" step="0.01" min="0.50" required>
+                    <input type="text" id="sell-user" placeholder="Your Seller Username" required>
+                    <input type="url" id="sell-img" placeholder="Cover Image URL (Optional - uses DropVault banner if blank)">
+                    <textarea id="sell-desc" placeholder="Describe what is included and any sharing rules..." rows="4" required></textarea>
+                    
+                    <button type="submit" class="btn-primary w-100">Publish Listing</button>
+                    <button type="button" class="btn-secondary w-100" onclick="navigate('home-view')">Cancel</button>
+                </form>
             </div>
         </section>
 
@@ -52,7 +83,7 @@
                     <button type="submit" class="btn-primary w-100">Log In</button>
                 </form>
                 <p class="auth-divider">or</p>
-                <button class="btn-secondary w-100">Sign Up</button>
+                <button class="btn-secondary w-100" onclick="alert('Account created! You can now post listings.')">Sign Up</button>
                 
                 <!-- Secret Admin Button -->
                 <div class="admin-entry-point">
@@ -98,7 +129,7 @@
             <div class="dashboard-grid">
                 <!-- Orders Panel -->
                 <div class="panel">
-                    <h3>Incoming Orders (Payment on Hold)</h3>
+                    <h3>Incoming Orders (Stripe Hold)</h3>
                     <ul id="admin-orders-list" class="data-list"></ul>
                 </div>
 
@@ -106,6 +137,12 @@
                 <div class="panel">
                     <h3>User Support Messages</h3>
                     <ul id="admin-messages-list" class="data-list"></ul>
+                </div>
+
+                <!-- Active Listings Moderation Panel -->
+                <div class="panel">
+                    <h3>Moderate Live Listings</h3>
+                    <ul id="admin-listings-list" class="data-list"></ul>
                 </div>
 
                 <!-- Settings Panel -->
@@ -133,7 +170,6 @@
         </section>
     </main>
 
-    <!-- This already links your JavaScript at the exact right spot -->
     <script src="script.js"></script>
 </body>
 </html>
