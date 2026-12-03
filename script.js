@@ -1,4 +1,6 @@
-// --- 1. Database Initialization (Starts 100% Empty - No Fake Listings) ---
+// --- 1. Database Initialization (Starts 100% Empty) ---
+let activePlatformFilter = 'All';
+
 function initDB() {
     if (!localStorage.getItem('adminCode')) {
         localStorage.setItem('adminCode', '0000');
@@ -15,7 +17,18 @@ function initDB() {
 }
 initDB();
 
-// --- 2. Navigation System ---
+// --- 2. Toast Notification Helper ---
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3500);
+}
+
+// --- 3. Navigation System ---
 function navigate(viewId) {
     document.querySelectorAll('.view').forEach(view => {
         view.classList.remove('active');
@@ -30,19 +43,70 @@ function navigate(viewId) {
     }
 }
 
-// --- 3. Real User Marketplace Rendering & Creation ---
-function renderListings(filterText = '') {
+// --- 4. Built-in Vector Graphics Generator for Game Key Cards ---
+function getPlatformGraphicSVG(platform) {
+    return `
+        <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="400" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#18181b"/>
+                    <stop offset="50%" stop-color="#271517"/>
+                    <stop offset="100%" stop-color="#2a1a12"/>
+                </linearGradient>
+                <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="100%" stop-color="#f97316"/>
+                </linearGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#bgGrad)"/>
+            <!-- Tactical Circuit Lines -->
+            <path d="M0 35 H90 L110 55 H400" stroke="rgba(249,115,22,0.18)" stroke-width="1.5" fill="none"/>
+            <path d="M0 145 H280 L305 120 H400" stroke="rgba(239,68,68,0.22)" stroke-width="1.5" fill="none"/>
+            <circle cx="200" cy="82" r="38" fill="rgba(249,115,22,0.08)" stroke="url(#accentLine)" stroke-width="2"/>
+            <!-- Digital Key Icon -->
+            <circle cx="191" cy="82" r="9" fill="none" stroke="#f97316" stroke-width="2.5"/>
+            <path d="M200 82 H218 M212 82 V89 M218 82 V88" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Platform Label -->
+            <text x="200" y="144" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="2">${platform.toUpperCase()}</text>
+        </svg>
+    `;
+}
+
+function escapeHTML(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+// --- 5. Real User Marketplace Rendering & Filtering ---
+function setPlatformFilter(platform, btnElement) {
+    activePlatformFilter = platform;
+    document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+    btnElement.classList.add('active');
+    renderListings();
+}
+
+function searchListings() {
+    renderListings();
+}
+
+function renderListings() {
     const listings = JSON.parse(localStorage.getItem('listings')) || [];
     const grid = document.getElementById('listings-grid');
     const countBadge = document.getElementById('listing-count');
+    const query = document.getElementById('search-input').value.toLowerCase().trim();
     
-    const query = filterText.toLowerCase().trim();
-    const filtered = listings.filter(item => 
-        item.title.toLowerCase().includes(query) ||
-        item.platform.toLowerCase().includes(query) ||
-        item.seller.toLowerCase().includes(query) ||
-        item.desc.toLowerCase().includes(query)
-    );
+    const filtered = listings.filter(item => {
+        const matchesPlatform = activePlatformFilter === 'All' || item.platform === activePlatformFilter;
+        const matchesQuery = 
+            item.title.toLowerCase().includes(query) ||
+            item.platform.toLowerCase().includes(query) ||
+            item.seller.toLowerCase().includes(query) ||
+            item.desc.toLowerCase().includes(query);
+        return matchesPlatform && matchesQuery;
+    });
 
     countBadge.textContent = `${filtered.length} Active`;
     grid.innerHTML = "";
@@ -50,8 +114,12 @@ function renderListings(filterText = '') {
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="empty-state">
-                <h3>No game codes listed yet</h3>
-                <p>Be the first seller on DropVault to post a digital video game code.</p>
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="6" width="36" height="36" rx="8" stroke="#f97316" stroke-width="2.5" stroke-dasharray="4 4"/>
+                    <path d="M24 16V32M16 24H32" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <h3>No game codes listed here yet</h3>
+                <p>Post the first virtual video game key on DropVault to test live listings and Stripe Checkout.</p>
                 <button class="btn-primary" onclick="navigate('sell-view')">+ List First Game Code</button>
             </div>
         `;
@@ -59,24 +127,29 @@ function renderListings(filterText = '') {
     }
 
     filtered.slice().reverse().forEach(item => {
-        const imageSrc = item.img ? item.img : 'assets/logo.png';
         const stripeBadge = item.stripeLink 
-            ? `<span class="verified-tag">✓ Stripe Ready</span>` 
-            : `<span class="verified-tag">Order Hold</span>`;
+            ? `<span class="verified-tag">✓ Stripe Checkout</span>` 
+            : `<span class="verified-tag">Order Reserve</span>`;
+
+        const mediaBlock = item.img
+            ? `<img src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" onerror="this.parentElement.innerHTML = getPlatformGraphicSVG('${escapeHTML(item.platform)}')">`
+            : getPlatformGraphicSVG(item.platform);
 
         grid.innerHTML += `
             <div class="card">
-                <img src="${imageSrc}" alt="${item.title}" onerror="this.src='assets/logo.png'">
+                <div class="card-media">${mediaBlock}</div>
                 <div class="card-content">
                     <div class="tag-row">
-                        <span class="platform-tag">${item.platform}</span>
+                        <span class="platform-tag">${escapeHTML(item.platform)}</span>
                         ${stripeBadge}
                     </div>
-                    <div class="card-title">${item.title}</div>
-                    <div class="card-desc">${item.desc}</div>
-                    <div class="card-price">$${parseFloat(item.price).toFixed(2)}</div>
-                    <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 4px;">Seller: ${item.seller}</div>
-                    <button class="btn-primary w-100 mt-10" onclick="purchaseListing('${item.id}')">Buy with Stripe</button>
+                    <div class="card-title">${escapeHTML(item.title)}</div>
+                    <div class="card-desc">${escapeHTML(item.desc)}</div>
+                    <div class="card-footer-meta">
+                        <div class="card-price">$${parseFloat(item.price).toFixed(2)}</div>
+                        <div class="card-seller">Seller: ${escapeHTML(item.seller)}</div>
+                    </div>
+                    <button class="btn-primary w-100 mt-10" onclick="purchaseListing('${item.id}')">Buy Game Code</button>
                 </div>
             </div>
         `;
@@ -87,7 +160,7 @@ function handleCreateListing(e) {
     e.preventDefault();
     
     const newListing = {
-        id: 'CODE-' + Date.now().toString().slice(-5),
+        id: 'KEY-' + Date.now().toString().slice(-5),
         title: document.getElementById('sell-title').value.trim(),
         platform: document.getElementById('sell-platform').value,
         price: parseFloat(document.getElementById('sell-price').value).toFixed(2),
@@ -101,25 +174,11 @@ function handleCreateListing(e) {
     listings.push(newListing);
     localStorage.setItem('listings', JSON.stringify(listings));
 
-    // Clear form fields
-    document.getElementById('sell-title').value = "";
-    document.getElementById('sell-platform').value = "";
-    document.getElementById('sell-price').value = "";
-    document.getElementById('sell-user').value = "";
-    document.getElementById('sell-stripe').value = "";
-    document.getElementById('sell-img').value = "";
-    document.getElementById('sell-desc').value = "";
-
-    alert("Your game code listing is now live on DropVault!");
+    e.target.reset();
+    showToast("Game code listing published to DropVault!");
     navigate('home-view');
 }
 
-function searchListings() {
-    const query = document.getElementById('search-input').value;
-    renderListings(query);
-}
-
-// Logs order in Admin Dashboard and launches Stripe Payment Link
 function purchaseListing(listingId) {
     const listings = JSON.parse(localStorage.getItem('listings')) || [];
     const item = listings.find(l => l.id === listingId);
@@ -132,21 +191,29 @@ function purchaseListing(listingId) {
         id: '#ORD-' + Date.now().toString().slice(-4),
         item: `${item.title} ($${item.price})`,
         seller: item.seller,
-        status: hasStripe ? 'Redirected to Stripe Checkout' : 'Pending Stripe Link'
+        status: hasStripe ? 'Launched Stripe Checkout' : 'Reserved (No Stripe Link)'
     });
     localStorage.setItem('orders', JSON.stringify(orders));
 
     if (hasStripe) {
+        showToast("Redirecting to Stripe Checkout...");
         window.open(item.stripeLink, '_blank');
     } else {
-        alert(`Order logged for "${item.title}" ($${item.price}).\n\nNo Stripe Payment Link was attached to this listing yet—add a https://buy.stripe.com/... link when creating a listing to launch Stripe Checkout.`);
+        showToast(`Order logged in Admin Center for ${item.title}!`);
     }
 }
 
 // Initial render
 renderListings();
 
-// --- 4. Admin Security Flow ---
+// --- 6. User & Admin Security Flow ---
+function handleUserAuth(e, msg) {
+    e.preventDefault();
+    e.target.reset();
+    showToast(msg);
+    navigate('home-view');
+}
+
 function handleAdminCode(e) {
     e.preventDefault();
     const inputCode = document.getElementById('secret-code-input').value;
@@ -156,12 +223,14 @@ function handleAdminCode(e) {
         document.getElementById('secret-code-input').value = "";
         navigate('admin-auth-view');
     } else {
-        alert("INCORRECT SECURITY CODE.");
+        showToast("ACCESS DENIED: Incorrect security code.");
     }
 }
 
 function handleAdminLogin(e) {
     e.preventDefault();
+    e.target.reset();
+    showToast("Admin clearance granted.");
     navigate('admin-dashboard-view');
 }
 
@@ -169,32 +238,31 @@ function changeAdminCode(e) {
     e.preventDefault();
     const newCode = document.getElementById('new-admin-code').value;
     localStorage.setItem('adminCode', newCode);
-    alert('Secret admin code successfully changed!');
     document.getElementById('new-admin-code').value = "";
+    showToast("Master admin security code updated!");
 }
 
 function logout() {
-    alert("Logged out successfully.");
+    showToast("Logged out of Admin Control Center.");
     navigate('home-view');
 }
 
-// --- 5. User Support / Messaging System ---
+// --- 7. User Support / Messaging System ---
 function sendMessage(e) {
     e.preventDefault();
-    const username = document.getElementById('msg-user').value;
-    const text = document.getElementById('msg-text').value;
+    const username = document.getElementById('msg-user').value.trim();
+    const text = document.getElementById('msg-text').value.trim();
 
     const messages = JSON.parse(localStorage.getItem('messages')) || [];
     messages.push({ from: username, text: text, date: new Date().toLocaleDateString() });
     localStorage.setItem('messages', JSON.stringify(messages));
 
-    alert("Your message has been sent to the admins securely.");
-    document.getElementById('msg-user').value = "";
-    document.getElementById('msg-text').value = "";
+    e.target.reset();
+    showToast("Support ticket sent to administrators!");
     navigate('home-view');
 }
 
-// --- 6. Admin Dashboard Loading & Moderation ---
+// --- 8. Admin Dashboard Loading & Moderation ---
 function loadDashboardData() {
     const orders = JSON.parse(localStorage.getItem('orders')) || [];
     const orderList = document.getElementById('admin-orders-list');
@@ -205,8 +273,8 @@ function loadDashboardData() {
         orders.slice().reverse().forEach(order => {
             orderList.innerHTML += `
                 <li class="pending">
-                    <strong>${order.id}</strong> - ${order.item} <br>
-                    <small>Seller: ${order.seller} | Status: ${order.status}</small>
+                    <strong>${escapeHTML(order.id)}</strong> — ${escapeHTML(order.item)} <br>
+                    <small>Seller: ${escapeHTML(order.seller)} | ${escapeHTML(order.status)}</small>
                 </li>
             `;
         });
@@ -216,13 +284,13 @@ function loadDashboardData() {
     const msgList = document.getElementById('admin-messages-list');
     msgList.innerHTML = "";
     if (messages.length === 0) {
-        msgList.innerHTML = "<li>No new messages.</li>";
+        msgList.innerHTML = "<li>No support tickets yet.</li>";
     } else {
         messages.slice().reverse().forEach(msg => {
             msgList.innerHTML += `
                 <li>
-                    <div class="msg-author">${msg.from} (${msg.date})</div>
-                    <div>${msg.text}</div>
+                    <div class="msg-author">${escapeHTML(msg.from)} (${escapeHTML(msg.date)})</div>
+                    <div>${escapeHTML(msg.text)}</div>
                 </li>
             `;
         });
@@ -237,8 +305,8 @@ function loadDashboardData() {
         listings.slice().reverse().forEach(item => {
             adminListingsList.innerHTML += `
                 <li>
-                    <strong>${item.title}</strong> ($${item.price})<br>
-                    <small>${item.platform} | Seller: ${item.seller}</small><br>
+                    <strong>${escapeHTML(item.title)}</strong> ($${escapeHTML(item.price)})<br>
+                    <small>${escapeHTML(item.platform)} | Seller: ${escapeHTML(item.seller)}</small><br>
                     <button class="btn-danger btn-small" onclick="adminDeleteListing('${item.id}')">Remove Listing</button>
                 </li>
             `;
@@ -250,5 +318,6 @@ function adminDeleteListing(listingId) {
     let listings = JSON.parse(localStorage.getItem('listings')) || [];
     listings = listings.filter(item => item.id !== listingId);
     localStorage.setItem('listings', JSON.stringify(listings));
+    showToast("Listing removed from marketplace.");
     loadDashboardData();
 }
