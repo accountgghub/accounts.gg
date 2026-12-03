@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusShare | Gaming P2P Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand" onclick="navigate('home-view')">🎮 NexusShare</div>
+        <div class="nav-links">
+            <a href="#" onclick="navigate('home-view')">Marketplace</a>
+            <a href="#" onclick="navigate('support-view')">Contact Admin</a>
+            <button id="nav-auth-btn" class="btn-primary" onclick="navigate('auth-view')">Log In / Sign Up</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home / Marketplace View -->
+        <section id="home-view" class="view active">
+            <div class="hero">
+                <h1>Buy & Sell Shared Gaming Assets Safely</h1>
+                <p>100% Secure. Verified Sellers. Escrow Protection.</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for Steam shares, items, etc...">
+                    <button class="btn-primary">Search</button>
+                </div>
+            </div>
+            
+            <div class="marketplace-container">
+                <h2>Trending Listings</h2>
+                <div class="grid" id="listings-grid">
+                    <!-- Listings injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Standard User Login/Signup View -->
+        <section id="auth-view" class="view">
+            <div class="auth-container">
+                <h2>Welcome Back</h2>
+                <form onsubmit="event.preventDefault(); alert('User logged in!'); navigate('home-view');">
+                    <input type="text" placeholder="Username" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary w-100">Log In</button>
+                </form>
+                <p class="auth-divider">or</p>
+                <button class="btn-secondary w-100">Sign Up</button>
+                
+                <!-- Secret Admin Button -->
+                <div class="admin-entry-point">
+                    <button class="btn-text" onclick="navigate('admin-code-view')">Log in as admin</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secret Admin Code View -->
+        <section id="admin-code-view" class="view">
+            <div class="auth-container border-glow">
+                <h2>Restricted Area</h2>
+                <p>Enter the master security code to proceed.</p>
+                <form onsubmit="handleAdminCode(event)">
+                    <input type="password" id="secret-code-input" placeholder="Enter Secret Code" required>
+                    <button type="submit" class="btn-danger w-100">Verify</button>
+                </form>
+                <button class="btn-text mt-10" onclick="navigate('auth-view')">Cancel</button>
+            </div>
+        </section>
+
+        <!-- Secret Admin Auth View (Create/Log in) -->
+        <section id="admin-auth-view" class="view">
+            <div class="auth-container border-glow">
+                <h2>Admin Portal Access</h2>
+                <form onsubmit="handleAdminLogin(event)">
+                    <input type="text" placeholder="Admin Username" required>
+                    <input type="password" placeholder="Admin Password" required>
+                    <button type="submit" class="btn-danger w-100">Access Dashboard</button>
+                </form>
+                <p class="auth-divider">New Admin?</p>
+                <button class="btn-secondary w-100" onclick="alert('Admin account created!');">Create Admin Account</button>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard View -->
+        <section id="admin-dashboard-view" class="view">
+            <div class="dashboard-header">
+                <h2>Admin Control Center</h2>
+                <button class="btn-secondary" onclick="logout()">Log Out</button>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Orders Panel -->
+                <div class="panel">
+                    <h3>Incoming Orders (Payment on Hold)</h3>
+                    <ul id="admin-orders-list" class="data-list"></ul>
+                </div>
+
+                <!-- Messages Panel -->
+                <div class="panel">
+                    <h3>User Support Messages</h3>
+                    <ul id="admin-messages-list" class="data-list"></ul>
+                </div>
+
+                <!-- Settings Panel -->
+                <div class="panel">
+                    <h3>Security Settings</h3>
+                    <form onsubmit="changeAdminCode(event)">
+                        <input type="password" id="new-admin-code" placeholder="New Secret Code" required>
+                        <button type="submit" class="btn-danger w-100">Change Code</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Contact / Support View -->
+        <section id="support-view" class="view">
+            <div class="auth-container">
+                <h2>Contact Support</h2>
+                <p>Have an issue with an order? Send a private message to our admins.</p>
+                <form onsubmit="sendMessage(event)">
+                    <input type="text" id="msg-user" placeholder="Your Username" required>
+                    <textarea id="msg-text" placeholder="Describe your issue..." rows="5" required></textarea>
+                    <button type="submit" class="btn-primary w-100">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
